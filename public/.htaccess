@@ -1,29 +1,28 @@
 # DLTeam — cấu hình cho shared hosting cPanel (Apache/LiteSpeed) sau prerender.
-# Thứ tự rule quan trọng: www -> apex, asset tĩnh, URL tĩnh đã prerender, rồi mới tới SPA fallback.
+# Thứ tự rule quan trọng: www -> apex, URL prerender, file tĩnh, redirect URL cũ, rồi 404.
 RewriteEngine On
 RewriteBase /
+# Tắt chuyển hướng tự thêm dấu / của Apache: URL sạch (/vi/qr-code) trả HTML tĩnh luôn
+# thay vì 301 sang /vi/qr-code/ (giữ đúng canonical, không mất 1 vòng redirect).
+DirectorySlash Off
 
 # 1) www.dlteam.io.vn -> dlteam.io.vn (301, apex)
 RewriteCond %{HTTP_HOST} ^www\.dlteam\.io\.vn$ [NC]
 RewriteRule ^(.*)$ https://dlteam.io.vn/$1 [R=301,L]
 
-# 2) File/thư mục có thật thì trả thẳng
+# 2) URL đã prerender (có thư mục + index.html) -> trả thẳng file đó
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+# 3) File/thư mục có thật thì trả thẳng
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# 3) Asset tĩnh không tồn tại phải trả 404 thật, không rơi vào fallback
-RewriteCond %{REQUEST_URI} ^/(assets|images|og)/
-RewriteRule ^ - [L]
+# 4) URL cũ không có locale -> 301 về bản tiếng Việt
+RewriteRule ^(qr-code|taixuong|tailieu|dieukhoan|chinhsach)/?$ /vi/$1 [R=301,L]
 
-# 4) URL có file HTML prerender (…/index.html) thì phục vụ file đó, không chạy SPA
-RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^ %{REQUEST_URI}/index.html [L]
+# 5) URL lạ (không có file prerender) -> 404 thật với trang 404.html (noindex, có nội dung)
+RewriteRule ^ - [R=404,L]
 
-# 5) Còn lại (URL chưa prerender, ví dụ ?data=... vẫn là trang QR đã prerender ở rule 4)
-#    rewrite nội bộ về /spa.html (vỏ SPA rỗng) — SPA tự render, không đổi URL trình duyệt
-RewriteRule . /spa.html [L]
-
-# 6) URL không tồn tại (đã rơi vào fallback, SPA render NotFound) — cloudflare/hosting trả 200;
-#    muốn 404 thật thì bật dòng dưới (chỉ dùng khi chấp nhận mọi URL lạ trả 404.html):
-# ErrorDocument 404 /404.html
+ErrorDocument 404 /404.html

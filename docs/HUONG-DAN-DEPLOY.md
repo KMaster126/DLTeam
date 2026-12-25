@@ -103,7 +103,7 @@ curl -s https://dlteam.io.vn/robots.txt | head -20
 
 ```bash
 curl -I https://dlteam.io.vn/vi/qr-code        # 200
-curl -I https://dlteam.io.vn/vi/khong-ton-tai  # 200 (trang 404 của app) — không được là 404 của server
+curl -I https://dlteam.io.vn/vi/khong-ton-tai  # 404 thật + trang 404 của DLTeam (sau prerender)
 curl -I https://www.dlteam.io.vn/              # 301 → https://dlteam.io.vn/
 curl -I https://dlteam.io.vn/qr-code           # 200 rồi JS chuyển /vi/qr-code
 curl -s https://dlteam.io.vn/sitemap.xml | head -12
@@ -112,7 +112,7 @@ curl -s -A "GPTBot" -o /dev/null -w "%{http_code}\n" https://dlteam.io.vn/vi/qr-
 curl -s -A "ClaudeBot" -o /dev/null -w "%{http_code}\n" https://dlteam.io.vn/vi/qr-code # 200
 ```
 
-Nếu `/vi/khong-ton-tai` trả 404 của server (không phải trang 404 của DLTeam) → `.htaccess` chưa
+Nếu `/vi/khong-ton-tai` trả trang 404 mặc định của server (không phải trang của DLTeam) → `.htaccess` chưa
 được upload hoặc hosting không cho `RewriteRule` (gọi hỗ trợ nhà cung cấp bật mod_rewrite/AllowOverride).
 
 ---
@@ -142,10 +142,8 @@ Nếu `/vi/khong-ton-tai` trả 404 của server (không phải trang 404 của 
 
 - Mỗi ngôn ngữ một URL: `/vi/...`, `/en/...` — đã đúng (không dùng nút đổi ngôn ngữ kiểu JS).
 - `hreflang` có cả `x-default` trỏ về `/vi/...` — đã có.
-- Trang 404 phải trả về trang 404 thương hiệu, **không** phát canonical, có `noindex` — đã có.
-  Lưu ý: vì là SPA, trạng thái HTTP của URL không tồn tại đang là **200** (soft-404) — Google có
-  thể coi là "đã lưu nhưng bị loại". Muốn 404 thật (tốt hơn cho SEO) thì cần prerender (mục 6.1)
-  hoặc rule trả 404 cho đường dẫn không khớp; không chặn deploy, nhưng nên xử lý khi làm prerender.
+- Trang 404 trả về trang 404 thương hiệu, **không** phát canonical, có `noindex` — đã có.
+  Sau prerender: URL không tồn tại trả **404 thật** (`ErrorDocument 404 /404.html`), không còn soft-404.
 - Không có trang nào trả 200 mà nội dung rỗng với Googlebot — **đây là điều cần sửa (mục 6.1)**.
 
 ### 3.3 Việc nên làm trong 1–2 tuần
@@ -231,11 +229,11 @@ riêng tư (hiện không có).
 Vấn đề cũ: `dist/index.html` chỉ có `<div id="app"></div>`. Giờ mỗi URL có HTML thật:
 
 - `scripts/prerender.mjs` render 16 URL bằng `src/entry-server.js` (Vue SSR, không cần Chromium)
-  → ghi `dist/vi/.../index.html`, `dist/en/.../index.html`, `dist/404.html`, `dist/spa.html`.
+  → ghi `dist/vi/.../index.html`, `dist/en/.../index.html`, `dist/404.html`.
 - `npm run build` chạy tự động: `vite build` → `vite build --ssr` → `prerender` → `gen-static`.
 - Trình duyệt vẫn `createApp` bình thường (không hydrate) nên không có lỗi hydration mismatch.
-- `.htaccess`: rule 4 phục vụ file HTML tĩnh đã prerender, rule 5 fallback `/spa.html` (vỏ SPA rỗng)
-  cho URL chưa prerender; URL lạ vẫn do SPA render trang 404 (chưa phải 404 thật).
+- `.htaccess`: `DirectorySlash Off` + rule phục vụ `…/index.html` đã prerender (URL sạch không bị
+  301 thêm `/`), URL cũ (`/qr-code`…) 301 về `/vi/…`, URL lạ trả 404 thật với `/404.html`.
 - `qrcode-vue3` cần `ssr.noExternal` trong `vite.config.js` (chỉ có ESM ở trường `module`).
 
 Kiểm sau khi deploy:
@@ -245,8 +243,9 @@ curl -s https://dlteam.io.vn/vi/qr-code | grep -c "<h1"                      # >
 curl -s https://dlteam.io.vn/en/qr-code | grep -o 'rel="canonical"[^>]*'
 ```
 
-Việc còn lại (nếu muốn): trả 404 thật cho URL lạ (`ErrorDocument 404 /404.html` trong
-`.htaccess`), hoặc chuyển Astro (Đợt 6 trong KT) khi cần tối ưu hơn nữa.
+Việc còn lại (nếu muốn): chuyển Astro (Đợt 6 trong KT) khi cần tối ưu hơn nữa, hoặc server-side
+API + `/mcp` cho agent (mục 5.1, 6.2). Lưu ý: thêm route mới thì chỉ cần build lại (`npm run build`)
+— script prerender tự sinh HTML cho route đó.
 
 ### 6.2 API + MCP cho agent
 
@@ -287,7 +286,7 @@ Cần chủ nhân quyết trước khi làm vì đây là phần cần tài kho�
 - [ ] `npm run build` xanh, có `gen-static: 16 URL`
 - [ ] Upload đúng nội dung `dist/` (kể cả `.htaccess`) vào `public_html/`
 - [ ] Site cũ đã backup ở nơi khác
-- [ ] `curl -I /vi/qr-code` = 200; `/vi/khong-ton-tai` = 200 (trang 404 của app)
+- [ ] `curl -I /vi/qr-code` = 200; `/vi/khong-ton-tai` = 404 (trang 404 của DLTeam)
 - [ ] `www` → `dlteam.io.vn` = 301; `http` → `https` = 301
 - [ ] `robots.txt` là của mình (có `Sitemap:` + `Allow` cho GPTBot/ClaudeBot)
 - [ ] `sitemap.xml` 16 URL, `llms.txt` truy cập được

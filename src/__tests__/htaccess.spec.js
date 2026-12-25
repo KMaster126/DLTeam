@@ -12,21 +12,22 @@ describe('.htaccess S5/S10', () => {
     expect(htaccess).toMatch(/RewriteRule\s+\^\(\.\*\)\$\s+https:\/\/dlteam\.io\.vn\/\$1\s+\[R=301,L\]/)
   })
 
-  it('loại trừ /assets/, /images/, /og/ khỏi SPA fallback để asset 404 trả 404 thật', () => {
-    const conds = [...htaccess.matchAll(/RewriteCond\s+%\{REQUEST_URI\}\s+(\S+)/g)].map((m) => m[1])
-    expect(conds.some((cond) => cond.includes('assets'))).toBe(true)
-    expect(conds.some((cond) => cond.includes('images'))).toBe(true)
-    expect(conds.some((cond) => cond.includes('og'))).toBe(true)
+  it('URL đã prerender (…/index.html) được phục vụ trực tiếp, không 301 thêm dấu /', () => {
+    expect(htaccess).toMatch(/RewriteCond\s+%\{REQUEST_FILENAME\}\/index\.html\s+-f/)
+    expect(htaccess).toMatch(/RewriteRule\s+\^\(\.\+\?\)\/\?\$\s+\$1\/index\.html\s+\[L\]/)
   })
 
-  it('rule fallback cuối cùng rewrite nội bộ [L], không dùng [R]', () => {
+  it('URL cũ không locale (qr-code, …) được 301 về /vi/…', () => {
+    expect(htaccess).toMatch(/RewriteRule\s+\^\(qr-code\|taixuong\|tailieu\|dieukhoan\|chinhsach\)\/\?\$\s+\/vi\/\$1\s+\[R=301,L\]/)
+  })
+
+  it('URL lạ trả 404 thật (R=404) với ErrorDocument 404 /404.html', () => {
     const rules = htaccess
       .split('\n')
       .map((line) => line.trim())
       .filter((line) => line.startsWith('RewriteRule'))
-    const fallback = rules[rules.length - 1]
-    // Trước prerender fallback là /index.html; sau prerender là /spa.html (vỏ SPA rỗng).
-    expect(fallback).toMatch(/RewriteRule\s+\.\s+\/spa\.html\s+\[L\]/)
-    expect(fallback).not.toMatch(/\[[^\]]*R/)
+    const last = rules[rules.length - 1]
+    expect(last).toMatch(/RewriteRule\s+\^\s+-\s+\[R=404,L\]/)
+    expect(htaccess).toMatch(/^\s*ErrorDocument\s+404\s+\/404\.html\s*$/m)
   })
 })

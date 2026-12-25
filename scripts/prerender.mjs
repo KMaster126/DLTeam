@@ -58,14 +58,6 @@ for (const locale of siteConfig.locales) {
 const notFound = await render(`/${siteConfig.defaultLocale}/404`)
 writeFileSync(resolve(distDir, '404.html'), inject(template, notFound.html, notFound.head, notFound.lang))
 
-// Vỏ SPA rỗng cho URL lạ (chưa prerender): .htaccess fallback về /spa.html để Vue tự render,
-// không hydrate nhầm vào nội dung của trang chủ.
-const shell = template
-  .replace('<!--app-head-->', '')
-  .replace('<!--/app-head-->', '')
-  .replace(/<!--app-html-->/, '')
-writeFileSync(resolve(distDir, 'spa.html'), shell)
-
 // Gốc "/" là HTML tĩnh của /vi/ để server trả ngay khi không có redirect (phòng hờ).
 const home = await render(`/${siteConfig.defaultLocale}/`)
 writeFileSync(templatePath, inject(template, home.html, home.head, home.lang))
