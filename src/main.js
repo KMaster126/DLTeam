@@ -16,7 +16,10 @@ if (typeof window !== 'undefined') {
 }
 
 const head = createHead()
-const app = createApp(App);
+// Luôn mount mới (không hydrate): HTML prerender chỉ để máy đọc/SEO thấy nội dung;
+// trình duyệt thay bằng app sống. Cách này tránh được lỗi hydration mismatch của
+// tour/hẹn giờ/giao diện theo màn hình, và không cần giữ HTML tĩnh khớp 100% với app.
+const app = createApp(App)
 
 app.use(router)
 app.use(i18n)

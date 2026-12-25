@@ -1,20 +1,29 @@
-# DLTeam — SPA fallback cho shared hosting cPanel (L1)
-# 1) Bật rewrite, gốc là thư mục chứa index.html
+# DLTeam — cấu hình cho shared hosting cPanel (Apache/LiteSpeed) sau prerender.
+# Thứ tự rule quan trọng: www -> apex, asset tĩnh, URL tĩnh đã prerender, rồi mới tới SPA fallback.
 RewriteEngine On
 RewriteBase /
 
-# 2) www.dlteam.io.vn -> dlteam.io.vn (301, apex)
+# 1) www.dlteam.io.vn -> dlteam.io.vn (301, apex)
 RewriteCond %{HTTP_HOST} ^www\.dlteam\.io\.vn$ [NC]
 RewriteRule ^(.*)$ https://dlteam.io.vn/$1 [R=301,L]
 
-# 3) File/thư mục có thật thì trả thẳng, không rewrite
+# 2) File/thư mục có thật thì trả thẳng
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# 4) Asset tĩnh không tồn tại phải trả 404 thật, không rơi vào SPA fallback
+# 3) Asset tĩnh không tồn tại phải trả 404 thật, không rơi vào fallback
 RewriteCond %{REQUEST_URI} ^/(assets|images|og)/
 RewriteRule ^ - [L]
 
-# 5) Còn lại rewrite nội bộ về /index.html (SPA fallback, không đổi URL trình duyệt)
-RewriteRule . /index.html [L]
+# 4) URL có file HTML prerender (…/index.html) thì phục vụ file đó, không chạy SPA
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^ %{REQUEST_URI}/index.html [L]
+
+# 5) Còn lại (URL chưa prerender, ví dụ ?data=... vẫn là trang QR đã prerender ở rule 4)
+#    rewrite nội bộ về /spa.html (vỏ SPA rỗng) — SPA tự render, không đổi URL trình duyệt
+RewriteRule . /spa.html [L]
+
+# 6) URL không tồn tại (đã rơi vào fallback, SPA render NotFound) — cloudflare/hosting trả 200;
+#    muốn 404 thật thì bật dòng dưới (chỉ dùng khi chấp nhận mọi URL lạ trả 404.html):
+# ErrorDocument 404 /404.html

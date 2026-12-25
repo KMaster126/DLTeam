@@ -23,7 +23,7 @@ Hosting: shared hosting cPanel, DNS/Cloudflare đứng trước. Không có back
 > Kết luận ngắn: phần **hạ tầng SEO/agent đã dựng xong và đúng**, nhưng **nội dung đang được vẽ bằng
 > JavaScript**. Googlebot có thể render JS (chậm và kém ổn định hơn), còn Bing, đa số bot khác và
 > các agent đọc web bằng HTTP không render JS sẽ chỉ thấy trang trống. Việc ưu tiên số 1 sau khi
-> deploy là **prerender ra HTML tĩnh** (mục 6.1) — nó giải quyết cả SEO và agent cùng lúc.
+> deploy là **prerender ra HTML tĩnh** (mục 6.1 — đã làm) — giải quyết cả SEO và agent cùng lúc.
 
 ---
 
@@ -226,19 +226,27 @@ riêng tư (hiện không có).
 
 ## 6. Hai việc kỹ thuật lớn nhất nên làm tiếp
 
-### 6.1 Prerender ra HTML tĩnh (khuyến nghị làm ngay sau deploy)
+### 6.1 Prerender ra HTML tĩnh (ĐÃ LÀM)
 
-Vấn đề: `dist/index.html` chỉ có `<div id="app"></div>`. Muốn mọi máy đọc được, mỗi route phải có
-HTML thật. Ba cách, chọn một:
+Vấn đề cũ: `dist/index.html` chỉ có `<div id="app"></div>`. Giờ mỗi URL có HTML thật:
 
-| Cách | Việc phải làm | Ưu / nhược |
-|---|---|---|
-| A. `vite-ssg` (hoặc `vite-plugin-prerender`) | Thêm 1 dependency, sửa `main.js` theo API của plugin, build ra 16 file HTML | Nhanh (1 buổi); vẫn giữ Vue hiện tại; phải sửa một số chỗ dùng `window`/`document` lúc setup |
-| B. Script prerender bằng Playwright | Thêm script build: chạy `vite preview`, mở từng URL, lưu HTML (kèm `#app` đã render) | Không sửa code app; cần cài Chromium ở máy build và CI (~150 MB); HTML tĩnh có thể lệch nhỏ so với client render |
-| C. Chuyển Astro (Đợt 6 trong KT) | Viết lại vỏ trang, giữ `features/qr` như island | Tốt nhất về lâu dài, tốn nhất (2–4 ngày) |
+- `scripts/prerender.mjs` render 16 URL bằng `src/entry-server.js` (Vue SSR, không cần Chromium)
+  → ghi `dist/vi/.../index.html`, `dist/en/.../index.html`, `dist/404.html`, `dist/spa.html`.
+- `npm run build` chạy tự động: `vite build` → `vite build --ssr` → `prerender` → `gen-static`.
+- Trình duyệt vẫn `createApp` bình thường (không hydrate) nên không có lỗi hydration mismatch.
+- `.htaccess`: rule 4 phục vụ file HTML tĩnh đã prerender, rule 5 fallback `/spa.html` (vỏ SPA rỗng)
+  cho URL chưa prerender; URL lạ vẫn do SPA render trang 404 (chưa phải 404 thật).
+- `qrcode-vue3` cần `ssr.noExternal` trong `vite.config.js` (chỉ có ESM ở trường `module`).
 
-Với cách A hoặc B, cần kiểm lại: `<title>`, `canonical`, `hreflang`, JSON-LD có **trong HTML tĩnh**
-(không phải chỉ sau khi chạy JS), và `.htaccess` vẫn fallback cho URL chưa prerender.
+Kiểm sau khi deploy:
+```
+curl -s https://dlteam.io.vn/vi/qr-code | grep -o "<title>[^<]*</title>"   # Tạo QR - Code Miễn Phí
+curl -s https://dlteam.io.vn/vi/qr-code | grep -c "<h1"                      # >= 1
+curl -s https://dlteam.io.vn/en/qr-code | grep -o 'rel="canonical"[^>]*'
+```
+
+Việc còn lại (nếu muốn): trả 404 thật cho URL lạ (`ErrorDocument 404 /404.html` trong
+`.htaccess`), hoặc chuyển Astro (Đợt 6 trong KT) khi cần tối ưu hơn nữa.
 
 ### 6.2 API + MCP cho agent
 

@@ -25,7 +25,8 @@ describe('.htaccess S5/S10', () => {
       .map((line) => line.trim())
       .filter((line) => line.startsWith('RewriteRule'))
     const fallback = rules[rules.length - 1]
-    expect(fallback).toMatch(/RewriteRule\s+\.\s+\/index\.html\s+\[L\]/)
+    // Trước prerender fallback là /index.html; sau prerender là /spa.html (vỏ SPA rỗng).
+    expect(fallback).toMatch(/RewriteRule\s+\.\s+\/spa\.html\s+\[L\]/)
     expect(fallback).not.toMatch(/\[[^\]]*R/)
   })
 })

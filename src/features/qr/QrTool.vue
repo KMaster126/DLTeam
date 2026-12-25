@@ -122,7 +122,6 @@ const advancedSteps = computed(() =>
 
 // Mở tour nâng cao mỗi lần chuyển sang tab advanced (như hành vi cũ).
 watch(tab, (value) => {
-  if (typeof window !== 'undefined' && window.__PRERENDER__) return
   if (value === 'advanced' && typeof advancedWrapper.value?.start === 'function') {
     advancedWrapper.value.start()
   }
@@ -130,8 +129,6 @@ watch(tab, (value) => {
 
 onMounted(() => {
   prefillFromQuery()
-  // Khi prerender (scripts/prerender.mjs) không chạy tour để HTML tĩnh không dính overlay.
-  if (typeof window !== 'undefined' && window.__PRERENDER__) return
   if (typeof basicWrapper.value?.start === 'function') basicWrapper.value.start()
 })
 </script>
