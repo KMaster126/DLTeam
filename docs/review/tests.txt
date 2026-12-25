@@ -1,0 +1,33 @@
+(node:51654) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v3.2.4 /root/work/DLTeam
+
+stderr | src/__tests__/qr.spec.js > qr S6 > mount QrTool: hiện 14 thẻ loại và gõ input cập nhật data
+[Vue warn]: injection "Symbol(route location)" not found. 
+  at <QrTool ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | src/__tests__/qr.spec.js > qr S6 > mount QrTool: bấm tab Nâng cao thì panel nâng cao hiện, panel cơ bản ẩn
+[Vue warn]: injection "Symbol(route location)" not found. 
+  at <QrTool ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ✓ src/__tests__/qr.spec.js (7 tests) 2339ms
+   ✓ qr S6 > mount QrTool: hiện 14 thẻ loại và gõ input cập nhật data  458ms
+   ✓ qr S6 > mount QrTool: bấm tab Nâng cao thì panel nâng cao hiện, panel cơ bản ẩn  874ms
+   ✓ qr S6 > mount QrTool với query: prefill data, style, color, bg, size, format và không ghi URL  796ms
+ ✓ src/__tests__/seo.spec.js (4 tests) 482ms
+   ✓ seo S8 > useSeo: đặt title, canonical tuyệt đối, 2 hreflang và og:image tuyệt đối  435ms
+ ✓ src/__tests__/locale.spec.js (9 tests) 875ms
+   ✓ layout S5 > HomeView ở /vi/ chỉ có 1 header và 1 footer  462ms
+ ✓ src/__tests__/articles.spec.js (4 tests) 533ms
+   ✓ articles S7 > ArticleList với 1 bài render 1 thẻ với tiêu đề đúng locale  506ms
+ ✓ src/__tests__/config.spec.js (4 tests) 34ms
+ ✓ src/__tests__/i18n.spec.js (2 tests) 65ms
+
+ Test Files  6 passed (6)
+      Tests  30 passed (30)
+   Start at  08:43:12
+   Duration  26.94s (transform 2.07s, setup 0ms, collect 4.07s, tests 4.33s, environment 13.16s, prepare 1.80s)
+

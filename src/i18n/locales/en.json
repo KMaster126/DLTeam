@@ -1,0 +1,281 @@
+{
+  "nav": {
+    "home": "Home",
+    "download": "Download",
+    "qr": "QR Generator",
+    "docs": "Docs",
+    "terms": "Terms",
+    "privacy": "Privacy"
+  },
+  "hero": {
+    "eyebrow": "Discover",
+    "title": "Open tools and practical knowledge for builders",
+    "lead": "Generate QR codes, read technical notes, try new tools, and contribute your own — free, no sign-up.",
+    "ctaPrimary": "Browse tools",
+    "ctaSecondary": "Read articles"
+  },
+  "home": {
+    "tools": {
+      "eyebrow": "Tools",
+      "title": "Free toolset",
+      "lead": "Everything live at DLTeam — open to people and agents alike."
+    },
+    "articles": {
+      "eyebrow": "Notes",
+      "title": "Latest articles",
+      "lead": "Short guides, technical notes and how we build."
+    },
+    "contribute": {
+      "title": "Build DLTeam with us",
+      "lead": "Built something useful, or found a bug? Contributions are always welcome.",
+      "sendTool": "Submit a tool",
+      "reportBug": "Report a bug",
+      "feedback": "Send feedback"
+    }
+  },
+  "articles": {
+    "empty": "No articles yet.",
+    "readMore": "Read more"
+  },
+  "tool": {
+    "download": {
+      "title": "Lightning-Fast Video Downloads",
+      "desc": "Paste a video link and instantly download high-quality MP4 or MP3 files. Supports major platforms with flexible formats — perfect for offline viewing or easy sharing."
+    },
+    "qr": {
+      "title": "Smart QR Code Generator",
+      "desc": "Create QR codes for URLs, text, contacts, or Wi-Fi. Customize colors, styles, and export as PNG or SVG. Crisp, reliable, and compatible with all scanners.",
+      "pageTitle": "Create High-Quality QR Codes for Free",
+      "pageDesc": "Generate secure, scannable QR codes in seconds with DLTeam. Perfect for links, Wi-Fi access, business cards, and more — no signup required."
+    },
+    "docs": {
+      "title": "Developer-Ready Resources",
+      "desc": "Access trending source code shared in clean, embeddable blog formats. Share instantly with teammates or friends — one click, zero friction."
+    },
+    "soon": {
+      "title": "In progress",
+      "desc": "This tool is being built and will launch soon.",
+      "badge": "Soon"
+    }
+  },
+  "qr": {
+    "tab": {
+      "basic": "Basic",
+      "advanced": "Advanced"
+    },
+    "type": {
+      "url": "Link",
+      "text": "Text",
+      "email": "Email",
+      "phone": "Phone",
+      "facebook": "Facebook",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "zalo": "Zalo",
+      "linkedin": "LinkedIn",
+      "spotify": "Spotify",
+      "x": "X (Twitter)",
+      "discord": "Discord",
+      "telegram": "Telegram"
+    },
+    "privacy": "We respect your privacy. Your data is never shared. Learn more in our ",
+    "empty": "Your QR Code appears here instantly",
+    "download": "Download QR Code",
+    "tour": {
+      "labels": {
+        "next": "Next",
+        "prev": "Back",
+        "finish": "Finish",
+        "skip": "Skip"
+      },
+      "basic": {
+        "1": {
+          "title": "Step 1",
+          "desc": "This is the basic tab where you can create a QR Code quickly and simply."
+        },
+        "2": {
+          "title": "Step 2",
+          "desc": "This is the advanced tab where you can customize your QR Code to match your personal style."
+        },
+        "3": {
+          "title": "Step 3",
+          "desc": "This step lets you choose the type of data you want to enter."
+        },
+        "4": {
+          "title": "Step 4",
+          "desc": "Enter the data you want to encode as a QR Code here."
+        },
+        "5": {
+          "title": "Step 5",
+          "desc": "Your QR Code appears live here."
+        },
+        "6": {
+          "title": "Step 6",
+          "desc": "Use this button to save your QR Code to your device."
+        }
+      },
+      "adv": {
+        "1": {
+          "title": "Step 1",
+          "desc": "This is the advanced tab where you can customize your QR Code to match your personal style."
+        },
+        "2": {
+          "title": "Step 2",
+          "desc": "Change the QR Code style and pick the one that fits your look."
+        },
+        "3": {
+          "title": "Step 3",
+          "desc": "Change the QR color and the background color."
+        },
+        "4": {
+          "title": "Step 4",
+          "desc": "Add an image or logo to your QR Code for a personal touch."
+        },
+        "5": {
+          "title": "Step 5",
+          "desc": "Change the QR Code size to fit how you use it."
+        },
+        "6": {
+          "title": "Step 6",
+          "desc": "Change the QR Code file format: PNG, JPG, SVG or PDF are supported."
+        },
+        "7": {
+          "title": "Step 7",
+          "desc": "Your QR Code appears live here."
+        },
+        "8": {
+          "title": "Step 8",
+          "desc": "Use this button to save your QR Code to your device."
+        }
+      }
+    },
+    "advanced": {
+      "heading": "Generate QR Code",
+      "pc": {
+        "title": "Choose a QR Code Style That Stands Out",
+        "p1": "DLTeam offers a wide range of QR Code styles designed for both performance and aesthetics. From classic layouts to modern designs, every style is optimized for fast and accurate scanning.",
+        "p2": "Pick Classic for maximum compatibility, Modern for a clean professional look, Soft Rounded for balance, Droplet or Rounded Droplet for a premium feel, or Bold Rounded for a youthful, dynamic style. Your QR Code, your brand."
+      },
+      "style": {
+        "title": "Customize Colors to Match Your Brand",
+        "p1": "Easily customize QR Code colors to align with your brand identity or campaign theme. A simple color change can make your QR Code instantly recognizable.",
+        "p2": "QR Color",
+        "p3": "Background Color",
+        "p4": "Tip: Use high-contrast colors for the best scanning performance."
+      },
+      "logo": {
+        "title": "Add Your Logo for Brand Recognition",
+        "p1": "Boost brand visibility by adding your logo or image directly into the center of your QR Code. Upload from your device and apply it in seconds.",
+        "p2": "You can also use built-in logos from popular platforms like Facebook, YouTube, TikTok, and Zalo. All logos are optimized to ensure reliable scanning without sacrificing design quality.",
+        "p3": "Default",
+        "p4": "Social Logos",
+        "p5": "Custom Image",
+        "p6": "Simple and reliable",
+        "p7": "Add Logo",
+        "p8": "Modern and professional",
+        "p9": "Upload Image",
+        "p10": "Creative and brand-focused",
+        "p11": "Supported formats: PNG, JPEG, WEBP."
+      },
+      "size": {
+        "title": "Adjust QR Code Size Instantly",
+        "p1": "Scale your QR Code to fit any use case — from small digital placements to large print materials — without losing clarity.",
+        "p2": "Recommended size: 200px–800px depending on display or print needs."
+      },
+      "format": {
+        "title": "Download in Multiple Formats",
+        "p1": "Download your QR Code in the format that fits your workflow. DLTeam supports flexible export options for both digital and print use.",
+        "p2": "Format"
+      }
+    },
+    "ph": {
+      "url": "https://example.com",
+      "text": "Enter text...",
+      "email": "example@email.com",
+      "phone": "0123456789",
+      "social": "https://example.com",
+      "default": "Enter here"
+    },
+    "style": {
+      "square": "Classic",
+      "dots": "Modern",
+      "rounded": "Rounded",
+      "classy": "Classy",
+      "classyRounded": "Classy rounded",
+      "extraRounded": "Extra rounded"
+    },
+    "logo": {
+      "none": "No logo",
+      "media": "Social logo",
+      "upload": "Upload image"
+    },
+    "format": {
+      "label": "QR format"
+    },
+    "size": {
+      "label": "Size",
+      "placeholder": "200px, 300px, 400px,..."
+    },
+    "colors": {
+      "label": "Colors",
+      "bg": "QR background color"
+    },
+    "preview": {
+      "heading": "Live QR code:",
+      "ready": "Download to your device"
+    },
+    "downloadError": "Something went wrong while generating the QR code. Please report it to the admin."
+  },
+  "footer": {
+    "describe": "A platform for tools and science-technology knowledge — open to people and agents alike.",
+    "copyright": "Copyright © {0}. All rights reserved."
+  },
+  "common": {
+    "backToTop": "Back to top",
+    "breadcrumb": "Breadcrumb",
+    "mainNav": "Main navigation",
+    "menu": "Menu"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "The page you're looking for doesn't exist or has been moved.",
+    "home": "Back to home",
+    "contact": "Contact"
+  },
+  "meta": {
+    "home": {
+      "title": "DLTeam – Tools and science-technology knowledge",
+      "desc": "Generate free QR codes and read technical notes on DLTeam — no sign-up, everything runs in your browser."
+    },
+    "articles": {
+      "title": "Articles – DLTeam",
+      "desc": "Short guides and technical notes on tools, QR codes and how we build open products at DLTeam."
+    },
+    "legal": {
+      "terms": {
+        "title": "Terms of Service – DLTeam",
+        "desc": "DLTeam free tool terms: scope of service, how user data is handled, and limitation of liability."
+      },
+      "privacy": {
+        "title": "Privacy Policy – DLTeam",
+        "desc": "DLTeam privacy policy: no personal data collection, processing in your browser, no cookies used."
+      }
+    },
+    "notFound": {
+      "title": "Page not found – DLTeam",
+      "desc": "The page you are looking for does not exist or has moved. Head back to DLTeam for tools and articles."
+    }
+  },
+  "legal": {
+    "placeholder": "This page is being written and will be published soon.",
+    "draftNote": "Draft, not legally reviewed.",
+    "updated": "Updated: {date}",
+    "terms": {
+      "title": "Terms of Service"
+    },
+    "privacy": {
+      "title": "Privacy Policy"
+    }
+  }
+}

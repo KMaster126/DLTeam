@@ -1,0 +1,44 @@
+
+> vue_dlteam@0.0.0 build
+> vite build && node scripts/gen-static.mjs
+
+vite v7.2.7 building client environment for production...
+(node:61912) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+transforming...
+/*! 🌼 daisyUI 5.5.11 */
+Found 1 warning while optimizing generated CSS:
+
+[2m│ }[22m
+[2m│ @layer base {[22m
+[2m│[22m   @property --radialprogress {
+[2m┆[22m            [33m[2m^--[22m Unknown at rule: @property[39m
+[2m┆[22m
+[2m│     syntax: "<percentage>";[22m
+[2m│     inherits: true;[22m
+
+✓ 153 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         1.38 kB │ gzip:  0.78 kB
+dist/assets/ToolView-Df551N3H.css       2.52 kB │ gzip:  0.75 kB
+dist/assets/index-BHRRP80j.css         67.76 kB │ gzip: 11.93 kB
+dist/assets/ArticlesView-ClqAZAGo.js    0.78 kB │ gzip:  0.45 kB
+dist/assets/NotFoundView-DpIAr59w.js    1.17 kB │ gzip:  0.65 kB
+dist/assets/BaseButton-BS1cN1_Q.js      1.38 kB │ gzip:  0.74 kB
+dist/assets/LegalView-Gdmqd3cb.js       1.50 kB │ gzip:  0.86 kB
+dist/assets/index-DONfTYva.js           1.57 kB │ gzip:  0.96 kB
+dist/assets/ArticleView-CgwDCHcZ.js     2.03 kB │ gzip:  1.04 kB
+dist/assets/BaseBadge-muDeNEcl.js       2.47 kB │ gzip:  1.03 kB
+dist/assets/ArticleList-CL4aSasP.js     2.55 kB │ gzip:  1.20 kB
+dist/assets/HomeView-jOe5tuCA.js        5.23 kB │ gzip:  2.09 kB
+dist/assets/useSeo-L1ehbiov.js          8.22 kB │ gzip:  3.27 kB
+dist/assets/ToolView-CCZRjOZP.js      154.21 kB │ gzip: 53.33 kB
+dist/assets/index-kBNZX2Yi.js         191.72 kB │ gzip: 70.96 kB
+✓ built in 12.07s
+gen-static: 16 URL → dist/sitemap.xml
+gen-static: ví dụ https://dlteam.io.vn/vi/qr-code → dist/llms.txt
+
+real	0m14.922s
+user	0m20.070s
+sys	0m1.752s

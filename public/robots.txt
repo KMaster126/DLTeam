@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+# Cho phép bot đọc nội dung khi người dùng yêu cầu (search + retrieval)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+Sitemap: https://dlteam.io.vn/sitemap.xml

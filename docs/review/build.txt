@@ -1,0 +1,46 @@
+
+> vue_dlteam@0.0.0 build
+> vite build && node scripts/gen-static.mjs
+
+vite v7.2.7 building client environment for production...
+(node:51853) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+transforming...
+/*! 🌼 daisyUI 5.5.11 */
+Found 1 warning while optimizing generated CSS:
+
+[2m│ }[22m
+[2m│ @layer base {[22m
+[2m│[22m   @property --radialprogress {
+[2m┆[22m            [33m[2m^--[22m Unknown at rule: @property[39m
+[2m┆[22m
+[2m│     syntax: "<percentage>";[22m
+[2m│     inherits: true;[22m
+
+✓ 92 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         1.28 kB │ gzip:  0.70 kB
+dist/assets/ToolView-48mDvSzL.css       0.11 kB │ gzip:  0.10 kB
+dist/assets/index-CYYJqHAt.css         67.36 kB │ gzip: 11.79 kB
+dist/assets/ArticlesView-aEjLTosZ.js    0.78 kB │ gzip:  0.46 kB
+dist/assets/NotFoundView-HfaxkTmJ.js    1.16 kB │ gzip:  0.64 kB
+dist/assets/BaseButton-C6Fd-xOZ.js      1.38 kB │ gzip:  0.74 kB
+dist/assets/LegalView-CvY-Psz7.js       1.50 kB │ gzip:  0.86 kB
+dist/assets/index-DONfTYva.js           1.57 kB │ gzip:  0.96 kB
+dist/assets/ArticleView-BHEI5yqH.js     2.03 kB │ gzip:  1.04 kB
+dist/assets/BaseBadge-CJKwmqj7.js       2.47 kB │ gzip:  1.03 kB
+dist/assets/ArticleList-BtpPRMSD.js     2.55 kB │ gzip:  1.20 kB
+dist/assets/HomeView-BmoHzltA.js        5.23 kB │ gzip:  2.09 kB
+dist/assets/useSeo-BXXxEHdl.js          8.09 kB │ gzip:  3.22 kB
+dist/assets/ToolView-IgpjOCqe.js       92.20 kB │ gzip: 31.54 kB
+dist/assets/index-CsDwOfQk.js         188.04 kB │ gzip: 69.97 kB
+✓ built in 10.26s
+gen-static: 16 URL → dist/sitemap.xml
+gen-static: ví dụ https://dlteam.io.vn/vi/qr-code → dist/llms.txt
+
+real	0m13.101s
+user	0m17.320s
+sys	0m1.611s
+-rw-r--r-- 1 root root 188036 Dec 16 08:43 dist/assets/index-CsDwOfQk.js
+-rw-r--r-- 1 root root   1572 Dec 16 08:43 dist/assets/index-DONfTYva.js

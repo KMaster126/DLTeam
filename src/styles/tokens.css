@@ -1,0 +1,15 @@
+/* Token thiết kế dùng chung: màu chính, màu chữ, bo góc, font.
+   Tiền tố --dt- để không đụng biến nội bộ của daisyUI. */
+:root {
+  --dt-color-primary: #2563eb;
+  --dt-color-primary-hover: #1d4ed8;
+  --dt-color-text: #111827;
+  --dt-color-muted: #4b5563;
+  --dt-color-border: #e5e7eb;
+  --dt-color-surface: #ffffff;
+  --dt-radius-sm: 0.375rem;
+  --dt-radius: 0.5rem;
+  --dt-radius-lg: 0.75rem;
+  --dt-radius-xl: 1rem;
+  --dt-font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+}

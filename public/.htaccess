@@ -1,0 +1,20 @@
+# DLTeam — SPA fallback cho shared hosting cPanel (L1)
+# 1) Bật rewrite, gốc là thư mục chứa index.html
+RewriteEngine On
+RewriteBase /
+
+# 2) www.dlteam.io.vn -> dlteam.io.vn (301, apex)
+RewriteCond %{HTTP_HOST} ^www\.dlteam\.io\.vn$ [NC]
+RewriteRule ^(.*)$ https://dlteam.io.vn/$1 [R=301,L]
+
+# 3) File/thư mục có thật thì trả thẳng, không rewrite
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 4) Asset tĩnh không tồn tại phải trả 404 thật, không rơi vào SPA fallback
+RewriteCond %{REQUEST_URI} ^/(assets|images|og)/
+RewriteRule ^ - [L]
+
+# 5) Còn lại rewrite nội bộ về /index.html (SPA fallback, không đổi URL trình duyệt)
+RewriteRule . /index.html [L]

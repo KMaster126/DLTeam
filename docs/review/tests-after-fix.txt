@@ -1,0 +1,23 @@
+(node:61707) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v3.2.4 /root/work/DLTeam
+
+ ✓ src/__tests__/qr.spec.js (9 tests) 2815ms
+   ✓ qr S6 > mount QrTool: hiện 14 thẻ loại và gõ input cập nhật data  1376ms
+   ✓ qr S6 > mount QrTool: bấm tab Nâng cao thì panel nâng cao hiện, panel cơ bản ẩn  848ms
+ ✓ src/__tests__/locale.spec.js (11 tests) 1142ms
+   ✓ layout S5 > HomeView ở /vi/ chỉ có 1 header và 1 footer  458ms
+ ✓ src/__tests__/seo.spec.js (5 tests) 619ms
+   ✓ seo S8 > useSeo: đặt title, canonical tuyệt đối, 2 hreflang và og:image tuyệt đối  484ms
+ ✓ src/__tests__/articles.spec.js (4 tests) 571ms
+   ✓ articles S7 > ArticleList với 1 bài render 1 thẻ với tiêu đề đúng locale  543ms
+ ✓ src/__tests__/i18n.spec.js (2 tests) 78ms
+ ✓ src/__tests__/config.spec.js (5 tests) 33ms
+ ✓ src/__tests__/htaccess.spec.js (3 tests) 17ms
+
+ Test Files  7 passed (7)
+      Tests  39 passed (39)
+   Start at  09:04:14
+   Duration  30.89s (transform 2.22s, setup 0ms, collect 4.01s, tests 5.28s, environment 15.18s, prepare 2.08s)
+

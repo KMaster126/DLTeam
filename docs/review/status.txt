@@ -1,0 +1,62 @@
+ D e2e/vue.spec.js
+ M index.html
+ M package-lock.json
+ M package.json
+ D public/language/en.json
+ D public/language/vi.json
+ M src/App.vue
+ M src/assets/main.css
+ D src/assets/variants.css
+ D src/components/Contact.vue
+ D src/components/CreateQR.vue
+ D src/components/Description.vue
+ D src/components/Explore.vue
+ D src/components/Footer.vue
+ D src/components/Gioi_thieu.vue
+ D src/components/Header.vue
+ D src/components/HelloWorld.vue
+ D src/components/Hero.vue
+ D src/components/QRCode.vue
+ D src/components/__tests__/HelloWorld.spec.js
+ D src/components/icons/IconCommunity.vue
+ D src/components/icons/IconDocumentation.vue
+ D src/components/icons/IconEcosystem.vue
+ D src/components/icons/IconSupport.vue
+ D src/components/icons/IconTooling.vue
+ D src/composables/Page404.vue
+ D src/composables/logo_web.vue
+ M src/main.js
+ M src/router/index.js
+ D src/views/AboutView.vue
+ D src/views/DownloadView.vue
+ M src/views/HomeView.vue
+ D src/views/QRCodeView.vue
+ D src/views/TailieuView.vue
+ D src/views/TestView.vue
+ D tailwind.config.js
+?? docs/
+?? public/.htaccess
+?? public/images/hero.jpg
+?? public/images/logo.svg
+?? public/og/
+?? public/robots.txt
+?? scripts/
+?? src/__tests__/
+?? src/components/layout/
+?? src/components/sections/
+?? src/components/ui/
+?? src/composables/useLocale.js
+?? src/composables/useNav.js
+?? src/composables/useSeo.js
+?? src/composables/useToolMeta.js
+?? src/config/
+?? src/content/
+?? src/features/
+?? src/i18n/
+?? src/layouts/
+?? src/router/routes.js
+?? src/views/ArticleView.vue
+?? src/views/ArticlesView.vue
+?? src/views/LegalView.vue
+?? src/views/NotFoundView.vue
+?? src/views/ToolView.vue
